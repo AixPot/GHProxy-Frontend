@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Github 文件加速</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        <main>
+            <div class="card glass-card">
+                <div class="card-body">
+                    <h1 class="text-center title">Github 文件加速</h1>
+                    <p class="text-center subtitle">⚡ 闪电加速 一键获取 GitHub 资源</p>
+                    <form id="github-form">
+                        <div class="input-wrapper">
+                            <input type="text" class="glass-input" id="githubLinkInput"
+                                placeholder="请键入需要代理的 Github 链接">
+                        </div>
+                        <button type="submit" class="glass-btn glass-btn-primary">获取文件链接</button>
+                    </form>
+                    <div id="output" class="output-area" style="display: none;">
+                        <pre id="formattedLinkOutput" class="output-text"></pre>
+                        <div class="output-actions">
+                            <button id="copyButton" class="glass-btn-icon" title="复制链接">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    viewBox="0 0 24 24">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                            <button id="openButton" class="glass-btn-icon" title="在新标签页中打开">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    viewBox="0 0 24 24">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="hint-text">GitHub 链接带不带协议头均可，支持 release、archive 以及文件，转换后链接均可使用。</p>
+                </div>
+            </div>
+            <div class="status-grid">
+                <div class="card glass-card status-card">
+                    <div class="card-body">
+                        <h5 class="status-title">文件大小限制</h5>
+                        <p class="status-value" id="sizeLimitDisplay">...</p>
+                    </div>
+                </div>
+                <div class="card glass-card status-card">
+                    <div class="card-body">
+                        <h5 class="status-title">白名单状态</h5>
+                        <p class="status-value" id="whiteListStatus">...</p>
+                    </div>
+                </div>
+                <div class="card glass-card status-card">
+                    <div class="card-body">
+                        <h5 class="status-title">黑名单状态</h5>
+                        <p class="status-value" id="blackListStatus">...</p>
+                    </div>
+                </div>
+                <div class="card glass-card status-card">
+                    <div class="card-body">
+                        <h5 class="status-title">Git Clone 缓存</h5>
+                        <p class="status-value" id="gitCloneCacheStatus">...</p>
+                    </div>
+                </div>
+                <div class="card glass-card status-card">
+                    <div class="card-body">
+                        <h5 class="status-title">OCI 代理状态</h5>
+                        <p class="status-value" id="ociProxyStatus">...</p>
+                    </div>
+                </div>
+                <div class="card glass-card status-card">
+                    <div class="card-body">
+                        <h5 class="status-title">Shell Nest 状态</h5>
+                        <p class="status-value" id="shellNestStatus">...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card glass-card guide-card">
+                <div class="card-body">
+                    <h2 class="guide-heading">使用指南</h2>
+
+                    <div class="guide-section">
+                        <h3 class="guide-section-title">支持的工具</h3>
+                        <ul class="guide-list">
+                            <li class="guide-list-item guide-list-yes">支持域名：github.com</li>
+                            <li class="guide-list-item guide-list-yes">支持域名：raw.githubusercontent.com</li>
+                            <li class="guide-list-item guide-list-yes">支持域名：gist.githubusercontent.com</li>
+                            <li class="guide-list-item guide-list-yes">支持 HTTPS Git Clone</li>
+                            <li class="guide-list-item guide-list-no">不支持 SSH Git Clone</li>
+                        </ul>
+                    </div>
+
+                    <div class="guide-section">
+                        <h3 class="guide-section-title">基础用法</h3>
+                        <p class="guide-desc">将 GitHub 文件链接中的域名替换为本站域名即可，例如：</p>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">原始链接</div>
+                            <code class="guide-code">https://raw.githubusercontent.com/username/repo/main/file.txt</code>
+                        </div>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">替换域名代理</div>
+                            <code class="guide-code"><span class="guide-host">example.com</span>/raw.githubusercontent.com/username/repo/main/file.txt</code>
+                        </div>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">源链接前加代理域名</div>
+                            <code class="guide-code"><span class="guide-host">example.com</span>/https://raw.githubusercontent.com/username/repo/main/file.txt</code>
+                        </div>
+                    </div>
+
+                    <div class="guide-section">
+                        <h3 class="guide-section-title">Git Clone</h3>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">公开仓库克隆</div>
+                            <code class="guide-code">git clone https://<span class="guide-host">example.com</span>/https://github.com/user/project.git</code>
+                        </div>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">私有仓库克隆</div>
+                            <code class="guide-code">git clone https://user:your_token@<span class="guide-host">example.com</span>/https://github.com/user/project.git</code>
+                        </div>
+                    </div>
+
+                    <div class="guide-section">
+                        <h3 class="guide-section-title">文件下载</h3>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">wget 下载</div>
+                            <code class="guide-code">wget https://<span class="guide-host">example.com</span>/https://raw.githubusercontent.com/user/project/main/README.md</code>
+                        </div>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">curl 下载</div>
+                            <code class="guide-code">curl -LO https://<span class="guide-host">example.com</span>/https://github.com/user/project/releases/download/v1.0.0/project_1.0.0.amd64.tar.gz</code>
+                        </div>
+                    </div>
+
+                    <div class="guide-section">
+                        <h3 class="guide-section-title">支持的文件类型</h3>
+                        <div class="guide-file-grid">
+                            <div class="guide-file-item">
+                                <div class="guide-file-name">原始文件</div>
+                                <code class="guide-file-code">https://raw.githubusercontent.com/user/repo/main/file.txt</code>
+                            </div>
+                            <div class="guide-file-item">
+                                <div class="guide-file-name">分支源码</div>
+                                <code class="guide-file-code">https://github.com/user/repo/archive/main.zip</code>
+                            </div>
+                            <div class="guide-file-item">
+                                <div class="guide-file-name">版本发布</div>
+                                <code class="guide-file-code">https://github.com/user/repo/releases/download/v1.0.0/app.zip</code>
+                            </div>
+                            <div class="guide-file-item">
+                                <div class="guide-file-name">Gist 文件</div>
+                                <code class="guide-file-code">https://gist.githubusercontent.com/user/gist_id/raw/file.txt</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-section">
+                        <h3 class="guide-section-title">Docker 镜像加速</h3>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">加速器配置</div>
+                            <code class="guide-code guide-code-multiline">cat > /etc/docker/daemon.json &lt;&lt;EOF
+{
+  "registry-mirrors": ["https://git.yylx.win"],
+  "insecure-registries": ["git.yylx.win"]
+}
+EOF</code>
+                        </div>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">重启 Docker 服务</div>
+                            <code class="guide-code">systemctl daemon-reload &amp;&amp; systemctl restart docker</code>
+                        </div>
+                        <div class="guide-code-block">
+                            <div class="guide-code-label">前缀拉取</div>
+                            <code class="guide-code guide-code-multiline">docker pull git.yylx.win/wjqserver/ghproxy
+docker pull git.yylx.win/<span class="guide-registry">docker.io</span>/wjqserver/ghproxy
+docker pull git.yylx.win/<span class="guide-registry">ghcr.io</span>/openfaas/queue-worker
+docker pull git.yylx.win/<span class="guide-registry">gcr.io</span>/kaniko-project/executor:debug
+docker pull git.yylx.win/<span class="guide-registry">registry.k8s.io</span>/kube-apiserver:v1.30.0
+docker pull git.yylx.win/<span class="guide-registry">quay.io</span>/calico/cni
+docker pull git.yylx.win/<span class="guide-registry">mcr.microsoft.com</span>/powershell
+docker pull git.yylx.win/<span class="guide-registry">docker.elastic.co</span>/elasticsearch/elasticsearch:8.1.0
+docker pull git.yylx.win/<span class="guide-registry">nvcr.io</span>/nvidia/cuda:12.1.0-runtime-ubuntu20.04</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="glass-footer">
+            <p>
+                Copyright &copy; 2024-<script>document.write(new Date().getFullYear());</script> WJQSERVER-STUDIO<br>
+                <a href="https://github.com/WJQSERVER-STUDIO/ghproxy">GitHub 仓库</a>
+            </p>
+        </footer>
+    </div>
+
+    <div id="toast" class="glass-toast">
+        <div class="toast-message" id="toastMessage"></div>
+    </div>
+
+    <div id="versionBadge" class="version-badge"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
